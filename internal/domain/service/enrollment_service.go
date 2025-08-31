@@ -81,6 +81,7 @@ func (s *EnrollmentService) Join(enrollment dto.EnrollmentDto) (dto.EnrollmentDt
 		EnrollmentDate: enr.CreatedAt,
 	}
 	return out, nil
+
 }
 
 func mapLevelToCategory(level int8) int8 {
