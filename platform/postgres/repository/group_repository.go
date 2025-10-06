@@ -49,7 +49,7 @@ func (g *GroupRepository) FindAvailableGroupForUpdate(eventId int32, category in
 func (g *GroupRepository) IncrementCapacity(groupId int32) error {
 	return g.db.Model(&entity.Group{}).
 		Where("id = ?", groupId).
-		Update("capacity", gorm.Expr("capacity + 1")).Error
+		Update("capacity", gorm.Expr("capacity - 1")).Error
 }
 
 func (g *GroupRepository) Update(group entity.Group) error {

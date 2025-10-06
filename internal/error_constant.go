@@ -14,5 +14,7 @@ var (
 
 	EventNotFound = errors.New("Seçili etkinlik bulunamadı")
 
-	GroupNotFound = errors.New("Seçili grup bulunamadı")
+	GroupNotFound                 = errors.New("Seçili grup bulunamadı")
+	GroupNotCreated               = errors.New("Grup oluşturulamadı")
+	GroupCapacityFullOrNotCreated = errors.New("Grup dolu yada oluşturulmamış")
 )

@@ -1,0 +1,183 @@
+openapi: 3.0.3
+info:
+  title: Gamegos Event Members API
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8001
+paths:
+  /player:
+    get:
+      summary: Get all players
+      responses:
+        "200":
+          description: List of players
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PlayerDto"
+  /player/{id}:
+    get:
+      summary: Get specific player
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Player found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerDto"
+        "404":
+          description: Player not found
+  /event:
+    get:
+      summary: Get all events
+      responses:
+        "200":
+          description: List of events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EventDto"
+  /event/{id}:
+    get:
+      summary: Get specific event
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Event found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventDto"
+        "404":
+          description: Event not found
+  /group:
+    get:
+      summary: Get all groups
+      responses:
+        "200":
+          description: List of groups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GroupDto"
+  /group/{id}:
+    get:
+      summary: Get specific group
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Group found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GroupDto"
+        "404":
+          description: Group not found
+  /enrollment/join:
+    post:
+      summary: Enroll player into an event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - playerId
+                - eventId
+              properties:
+                playerId:
+                  type: integer
+                eventId:
+                  type: integer
+      responses:
+        "200":
+          description: Enrollment result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnrollmentDto"
+        "400":
+          description: Invalid request
+        "500":
+          description: Internal server error
+components:
+  schemas:
+    PlayerDto:
+      type: object
+      properties:
+        Id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+          format: email
+        level:
+          type: integer
+    EventDto:
+      type: object
+      properties:
+        Id:
+          type: integer
+        name:
+          type: string
+        Status:
+          type: integer
+    GroupDto:
+      type: object
+      properties:
+        id:
+          type: integer
+        eventId:
+          type: integer
+        eventName:
+          type: string
+        category:
+          type: string
+        capacity_left:
+          type: integer
+        players:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlayerDto"
+    EnrollmentDto:
+      type: object
+      properties:
+        playerName:
+          type: string
+        eventName:
+          type: string
+        playerId:
+          type: integer
+        eventId:
+          type: integer
+        groupId:
+          type: integer
+        message:
+          type: string
+        enrollmentDate:
+          type: string
+          format: date-time

@@ -53,8 +53,8 @@ func (s *GroupService) GetById(id int32) (dto.GroupDto, error) {
 		Id:           g.Id,
 		EventId:      g.EventId,
 		EventName:    g.Event.Name,
-		Category:     mapCategoryName(g.Category),
-		CapacityLeft: int8(10 - g.Capacity),
+		Category:     MapCategoryName(g.Category),
+		CapacityLeft: g.Capacity,
 		Players:      playerDtos,
 	}
 	return out, nil
@@ -95,15 +95,15 @@ func (s *GroupService) GetAll() ([]dto.GroupDto, error) {
 				Id:           gr[i].Id,
 				EventId:      gr[i].EventId,
 				EventName:    gr[i].Event.Name,
-				Category:     mapCategoryName(gr[i].Category),
-				CapacityLeft: int8(10 - gr[i].Capacity),
+				Category:     MapCategoryName(gr[i].Category),
+				CapacityLeft: gr[i].Capacity,
 				Players:      playerDtos,
 			})
 	}
 	return out, nil
 }
 
-func mapCategoryName(cat int8) string {
+func MapCategoryName(cat int8) string {
 	switch cat {
 	case enum.CategoryBronze:
 		return "Bronze"

@@ -3,6 +3,7 @@ package service
 import (
 	"gamegos_heyal/internal"
 	"gamegos_heyal/internal/domain/dto"
+	"gamegos_heyal/internal/domain/entity"
 	"gamegos_heyal/internal/domain/enum"
 	"gamegos_heyal/platform/app_log"
 	"gamegos_heyal/platform/postgres/repository"
@@ -45,11 +46,28 @@ func (s *EnrollmentService) Join(enrollment dto.EnrollmentDto) (dto.EnrollmentDt
 	}
 
 	// atomic join
-	enr, grp, err := s.enrollRepo.CreateEnrollmentAtomic(enrollment.EventId, enrollment.PlayerId, mapLevelToCategory(pl.Level))
-	if err != nil {
+	enr, grp, err := s.enrollRepo.CreateEnrollmentAtomic(enrollment.EventId, enrollment.PlayerId, MapLevelToCategory(pl.Level))
+	if err == internal.GroupCapacityFullOrNotCreated {
+		grp = entity.Group{
+			EventId:  ev.Id,
+			Category: MapLevelToCategory(pl.Level),
+			Capacity: 10,
+		}
+		grp, err = s.groupRepo.Create(grp)
+		if grp.Id == 0 {
+			return out, internal.GroupNotCreated
+		}
+		if err != nil {
+			return out, err
+		}
+		enr, grp, err = s.enrollRepo.CreateEnrollmentAtomic(enrollment.EventId, enrollment.PlayerId, MapLevelToCategory(pl.Level))
+		if err != nil {
+			return out, err
+		}
+	} else if err != nil {
 		if err == internal.AlreadyEnrolled {
 			//duplicate value var mevcudu çek bas
-			existing, _, err := s.enrollRepo.GetLastEnrollmentWithGroup(enrollment.EventId, enrollment.PlayerId)
+			existing, err := s.enrollRepo.GetLastEnrollmentWithGroup(enrollment.EventId, enrollment.PlayerId)
 			if err != nil {
 				s.appLog.AddLog("Enrollment", err)
 				zap.Logger.Error(err)
@@ -84,7 +102,7 @@ func (s *EnrollmentService) Join(enrollment dto.EnrollmentDto) (dto.EnrollmentDt
 
 }
 
-func mapLevelToCategory(level int8) int8 {
+func MapLevelToCategory(level int8) int8 {
 	switch {
 	case level >= 1 && level <= 20:
 		return enum.CategoryBronze

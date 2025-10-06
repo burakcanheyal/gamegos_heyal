@@ -34,7 +34,7 @@ func (e *EnrollmentRepository) ExistsByEventAndPlayer(eventId, playerId int32) (
 	return count > 0, nil
 }
 
-func (e *EnrollmentRepository) GetLastEnrollmentWithGroup(eventId, playerId int32) (entity.Enrollment, int8, error) {
+func (e *EnrollmentRepository) GetLastEnrollmentWithGroup(eventId, playerId int32) (entity.Enrollment, error) {
 	var enr entity.Enrollment
 	// Group objesini de doldur
 	err := e.db.Preload("Group").
@@ -42,9 +42,9 @@ func (e *EnrollmentRepository) GetLastEnrollmentWithGroup(eventId, playerId int3
 		Order("created_at DESC").
 		First(&enr).Error
 	if err != nil {
-		return enr, 0, err
+		return enr, err
 	}
-	return enr, enr.Group.Category, nil
+	return enr, nil
 }
 
 func (e *EnrollmentRepository) CreateEnrollmentAtomic(eventId, playerId int32, category int8) (entity.Enrollment, entity.Group, error) {
@@ -52,7 +52,6 @@ func (e *EnrollmentRepository) CreateEnrollmentAtomic(eventId, playerId int32, c
 	var grp entity.Group
 
 	err := e.db.Transaction(func(tx *gorm.DB) error {
-		// Kullanıcının hali hazırda bir seçili eventteki bir gruba kaydı sorgulandı
 		var count int64
 		if err := tx.Model(&entity.Enrollment{}).
 			Where("event_id = ? AND player_id = ?", eventId, playerId).
@@ -63,24 +62,22 @@ func (e *EnrollmentRepository) CreateEnrollmentAtomic(eventId, playerId int32, c
 			return internal.AlreadyEnrolled
 		}
 
-		// for update methodu kullanılarak aynı istekle grup sınırı aşımı çözüldü.
 		err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
-			Where("event_id = ? AND category = ? AND capacity < ?", eventId, category, 10).
+			Where("event_id = ? AND category = ? AND capacity <= ? AND capacity > ?", eventId, category, 10, 0).
 			Order("created_at ASC").
 			Limit(1).
 			First(&grp).Error
 
 		if err == gorm.ErrRecordNotFound {
-			grp = entity.Group{
-				EventId:  eventId,
-				Category: category,
-				Capacity: 0,
-			}
-			if err := tx.Create(&grp).Error; err != nil {
-				return err
-			}
-		} else if err != nil {
+			// Grup yok veya dolu
+			return internal.GroupCapacityFullOrNotCreated
+		}
+		if err != nil {
 			return err
+		}
+
+		if grp.Capacity >= 10 && grp.Capacity < 0 {
+			return internal.GroupCapacityFullOrNotCreated
 		}
 
 		enr = entity.Enrollment{
@@ -93,9 +90,8 @@ func (e *EnrollmentRepository) CreateEnrollmentAtomic(eventId, playerId int32, c
 			return err
 		}
 
-		if err := tx.Model(&entity.Group{}).
-			Where("id = ?", grp.Id).
-			Update("capacity", gorm.Expr("capacity + 1")).Error; err != nil {
+		grp.Capacity--
+		if err := tx.Save(&grp).Error; err != nil {
 			return err
 		}
 

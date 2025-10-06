@@ -1,0 +1,570 @@
+{
+	"info": {
+		"_postman_id": "e06c1889-b26f-48d3-ad84-6c57074626d0",
+		"name": "gamegos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "25744155"
+	},
+	"item": [
+		{
+			"name": "Player",
+			"item": [
+				{
+					"name": "Get All Players",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [
+						{
+							"name": "Success Get All Players",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8001/player/",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"player",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:31:01 GMT"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"Id\": 1,\n        \"username\": \"OyuncuBronz1\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 1\n    },\n    {\n        \"Id\": 2,\n        \"username\": \"OyuncuBronz2\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 2\n    },\n    {\n        \"Id\": 3,\n        \"username\": \"OyuncuBronz3\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 3\n    },\n    {\n        \"Id\": 4,\n        \"username\": \"OyuncuBronz4\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 4\n    },\n    {\n        \"Id\": 5,\n        \"username\": \"OyuncuBronz5\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 5\n    },\n    {\n        \"Id\": 6,\n        \"username\": \"OyuncuBronz6\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 6\n    },\n    {\n        \"Id\": 7,\n        \"username\": \"OyuncuBronz7\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 7\n    },\n    {\n        \"Id\": 8,\n        \"username\": \"OyuncuBronz8\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 8\n    },\n    {\n        \"Id\": 9,\n        \"username\": \"OyuncuBronz9\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 9\n    },\n    {\n        \"Id\": 10,\n        \"username\": \"OyuncuBronz10\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 10\n    },\n    {\n        \"Id\": 11,\n        \"username\": \"OyuncuBronz11\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 11\n    },\n    {\n        \"Id\": 12,\n        \"username\": \"OyuncuBronz12\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 12\n    },\n    {\n        \"Id\": 13,\n        \"username\": \"OyuncuBronz13\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 13\n    },\n    {\n        \"Id\": 14,\n        \"username\": \"OyuncuSilver1\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 21\n    },\n    {\n        \"Id\": 15,\n        \"username\": \"OyuncuSilver2\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 23\n    },\n    {\n        \"Id\": 16,\n        \"username\": \"OyuncuSilver3\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 25\n    },\n    {\n        \"Id\": 17,\n        \"username\": \"OyuncuSilver4\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 27\n    },\n    {\n        \"Id\": 18,\n        \"username\": \"OyuncuSilver5\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 29\n    },\n    {\n        \"Id\": 19,\n        \"username\": \"OyuncuSilver6\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 31\n    },\n    {\n        \"Id\": 20,\n        \"username\": \"OyuncuSilver7\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 33\n    },\n    {\n        \"Id\": 21,\n        \"username\": \"OyuncuSilver8\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 35\n    },\n    {\n        \"Id\": 22,\n        \"username\": \"OyuncuSilver9\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 37\n    },\n    {\n        \"Id\": 23,\n        \"username\": \"OyuncuSilver10\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 39\n    },\n    {\n        \"Id\": 24,\n        \"username\": \"OyuncuSilver11\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 41\n    },\n    {\n        \"Id\": 25,\n        \"username\": \"OyuncuSilver12\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 45\n    },\n    {\n        \"Id\": 26,\n        \"username\": \"OyuncuSilver13\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 49\n    },\n    {\n        \"Id\": 27,\n        \"username\": \"OyuncuGold1\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 50\n    },\n    {\n        \"Id\": 28,\n        \"username\": \"OyuncuGold2\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 55\n    },\n    {\n        \"Id\": 29,\n        \"username\": \"OyuncuGold3\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 60\n    },\n    {\n        \"Id\": 30,\n        \"username\": \"OyuncuGold4\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 65\n    },\n    {\n        \"Id\": 31,\n        \"username\": \"OyuncuGold5\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 70\n    },\n    {\n        \"Id\": 32,\n        \"username\": \"OyuncuGold6\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 75\n    },\n    {\n        \"Id\": 33,\n        \"username\": \"OyuncuGold7\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 80\n    },\n    {\n        \"Id\": 34,\n        \"username\": \"OyuncuGold8\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 85\n    },\n    {\n        \"Id\": 35,\n        \"username\": \"OyuncuGold9\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 87\n    },\n    {\n        \"Id\": 36,\n        \"username\": \"OyuncuGold10\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 90\n    },\n    {\n        \"Id\": 37,\n        \"username\": \"OyuncuGold11\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 93\n    },\n    {\n        \"Id\": 38,\n        \"username\": \"OyuncuGold12\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 96\n    },\n    {\n        \"Id\": 39,\n        \"username\": \"OyuncuGold13\",\n        \"email\": \"burakcanheyal@gmail.com\",\n        \"level\": 99\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Get Spesific Player",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [
+						{
+							"name": "Success Get Player",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8001/player/2",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"player",
+										"2"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:30:23 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "78"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"Id\": 2,\n    \"username\": \"OyuncuBronz2\",\n    \"email\": \"burakcanheyal@gmail.com\",\n    \"level\": 2\n}"
+						},
+						{
+							"name": "Invalid Get Player",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8001/player/55",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"player",
+										"55"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:30:47 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "63"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"result\": \"Hata\",\n    \"message\": \"Aradığınız kayıt bulunamadı\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Event",
+			"item": [
+				{
+					"name": "Get All Events",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [
+						{
+							"name": "Success Get All Events",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8001/event/",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"event",
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:30:09 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"Id\": 1,\n        \"name\": \"Etkinlik1\",\n        \"Status\": 1\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Get Spesific Event",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [
+						{
+							"name": "Success Get Event",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8001/event/1",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"event",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:29:33 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "38"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"Id\": 1,\n    \"name\": \"Etkinlik1\",\n    \"Status\": 1\n}"
+						},
+						{
+							"name": "Invalid Get Event",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8001/event/3",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"event",
+										"3"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:29:52 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "63"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"result\": \"Hata\",\n    \"message\": \"Aradığınız kayıt bulunamadı\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Enrollment",
+			"item": [
+				{
+					"name": "Add Enrollment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"eventId\" : 1,\r\n    \"playerId\" : 14\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8001/enrollment/join",
+							"host": [
+								"http://127.0.0.1:8001"
+							],
+							"path": [
+								"enrollment",
+								"join"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success Enrollment",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"eventId\" : 1,\r\n    \"playerId\" : 14\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://127.0.0.1:8001/enrollment/join",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"enrollment",
+										"join"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:26:26 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "177"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"playerName\": \"OyuncuSilver1\",\n    \"eventName\": \"Etkinlik1\",\n    \"playerId\": 14,\n    \"eventId\": 1,\n    \"groupId\": 1,\n    \"message\": \"Etkinliğe yeni kayıt\",\n    \"enrollmentDate\": \"2025-08-31T01:26:26.560827633Z\"\n}"
+						},
+						{
+							"name": "Duplicate Enrollment Catch",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"eventId\" : 1,\r\n    \"playerId\" : 14\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://127.0.0.1:8001/enrollment/join",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"enrollment",
+										"join"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:26:47 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "185"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"playerName\": \"OyuncuSilver1\",\n    \"eventName\": \"Etkinlik1\",\n    \"playerId\": 14,\n    \"eventId\": 1,\n    \"groupId\": 1,\n    \"message\": \"Daha önce etkinliğe katılmış\",\n    \"enrollmentDate\": \"2025-08-31T01:26:26.560827Z\"\n}"
+						},
+						{
+							"name": "Sending Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"eventd\" : 1,\r\n    \"playerI\" : 14\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://127.0.0.1:8001/enrollment/join",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"enrollment",
+										"join"
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:27:18 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "82"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"result\": \"Hata\",\n    \"message\": \"Beklenmeyen bir hata oluştu, lütfen tekrar deneyin\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Group",
+			"item": [
+				{
+					"name": "Get Spesific Group",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [
+						{
+							"name": "Success Get Group",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8001/group/1",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"group",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:27:52 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "258"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"eventId\": 1,\n    \"eventName\": \"Etkinlik1\",\n    \"category\": \"Silver\",\n    \"capacity_left\": 8,\n    \"players\": [\n        {\n            \"Id\": 14,\n            \"username\": \"OyuncuSilver1\",\n            \"email\": \"burakcanheyal@gmail.com\",\n            \"level\": 21\n        },\n        {\n            \"Id\": 17,\n            \"username\": \"OyuncuSilver4\",\n            \"email\": \"burakcanheyal@gmail.com\",\n            \"level\": 27\n        }\n    ]\n}"
+						},
+						{
+							"name": "Invalid Get Group",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8001/group/5",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"group",
+										"5"
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:28:57 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "82"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"result\": \"Hata\",\n    \"message\": \"Beklenmeyen bir hata oluştu, lütfen tekrar deneyin\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get All Groups",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": [
+						{
+							"name": "Success Get All Groups",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8001/group",
+									"host": [
+										"http://127.0.0.1:8001"
+									],
+									"path": [
+										"group"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 31 Aug 2025 01:29:15 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "1489"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 2,\n        \"eventId\": 1,\n        \"eventName\": \"Etkinlik1\",\n        \"category\": \"Bronze\",\n        \"capacity_left\": 0,\n        \"players\": [\n            {\n                \"Id\": 1,\n                \"username\": \"OyuncuBronz1\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 1\n            },\n            {\n                \"Id\": 2,\n                \"username\": \"OyuncuBronz2\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 2\n            },\n            {\n                \"Id\": 3,\n                \"username\": \"OyuncuBronz3\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 3\n            },\n            {\n                \"Id\": 4,\n                \"username\": \"OyuncuBronz4\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 4\n            },\n            {\n                \"Id\": 5,\n                \"username\": \"OyuncuBronz5\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 5\n            },\n            {\n                \"Id\": 6,\n                \"username\": \"OyuncuBronz6\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 6\n            },\n            {\n                \"Id\": 7,\n                \"username\": \"OyuncuBronz7\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 7\n            },\n            {\n                \"Id\": 8,\n                \"username\": \"OyuncuBronz8\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 8\n            },\n            {\n                \"Id\": 9,\n                \"username\": \"OyuncuBronz9\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 9\n            },\n            {\n                \"Id\": 10,\n                \"username\": \"OyuncuBronz10\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 10\n            }\n        ]\n    },\n    {\n        \"id\": 3,\n        \"eventId\": 1,\n        \"eventName\": \"Etkinlik1\",\n        \"category\": \"Bronze\",\n        \"capacity_left\": 7,\n        \"players\": [\n            {\n                \"Id\": 11,\n                \"username\": \"OyuncuBronz11\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 11\n            },\n            {\n                \"Id\": 12,\n                \"username\": \"OyuncuBronz12\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 12\n            },\n            {\n                \"Id\": 13,\n                \"username\": \"OyuncuBronz13\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 13\n            }\n        ]\n    },\n    {\n        \"id\": 1,\n        \"eventId\": 1,\n        \"eventName\": \"Etkinlik1\",\n        \"category\": \"Silver\",\n        \"capacity_left\": 8,\n        \"players\": [\n            {\n                \"Id\": 14,\n                \"username\": \"OyuncuSilver1\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 21\n            },\n            {\n                \"Id\": 17,\n                \"username\": \"OyuncuSilver4\",\n                \"email\": \"burakcanheyal@gmail.com\",\n                \"level\": 27\n            }\n        ]\n    }\n]"
+						}
+					]
+				}
+			]
+		}
+	]
+}
